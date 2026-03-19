@@ -140,6 +140,8 @@ public:
 
     // BBS: all no overlap expolygons in same layer
     ExPolygons  no_overlap_expolygons;
+    // ZAA: keep infill direction stable between layers when requested.
+    bool        dont_alternate_fill_direction{ false };
 
     static float infill_anchor;
     static float infill_anchor_max;

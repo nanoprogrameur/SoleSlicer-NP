@@ -306,8 +306,8 @@ std::pair<float, Point> Fill::_infill_direction(const Surface *surface) const
         out_angle = float(surface->bridge_angle);
     } else if (this->layer_id != size_t(-1)) {
         // alternate fill direction
-        //Orca: if template angle is not empty, don't apply layer angle
-        if(!is_using_template_angle) 
+        // Orca/ZAA: optional lock of infill direction plus template-angle override.
+        if (!is_using_template_angle && !this->dont_alternate_fill_direction)
             out_angle += this->_layer_angle(this->layer_id / surface->thickness_layers);
     } else {
 //    	printf("Layer_ID undefined!\n");

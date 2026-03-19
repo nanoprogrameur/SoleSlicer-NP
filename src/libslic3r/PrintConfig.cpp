@@ -2965,14 +2965,14 @@ void PrintConfigDef::init_fff_params()
     def->label = L("Z contouring enabled");
     def->category = L("Quality");
     def->tooltip = L("Enable Z-layer contouring, also known as Z anti-aliasing.");
-    def->mode = comAdvanced;
+    def->mode = comSimple;
     def->set_default_value(new ConfigOptionBool(false));
 
     def = this->add("zaa_dont_alternate_fill_direction", coBool);
     def->label = L("Do not alternate fill direction");
     def->category = L("Quality");
     def->tooltip = L("Keep the same fill direction between layers when Z contouring is enabled.");
-    def->mode = comAdvanced;
+    def->mode = comSimple;
     def->set_default_value(new ConfigOptionBool(false));
 
     def = this->add("zaa_min_z", coFloat);
@@ -2982,7 +2982,7 @@ void PrintConfigDef::init_fff_params()
     def->sidetext = L("mm");
     def->min = 0;
     def->max = 100;
-    def->mode = comAdvanced;
+    def->mode = comSimple;
     def->set_default_value(new ConfigOptionFloat(0.05));
 
     // BBS
@@ -4542,7 +4542,7 @@ void PrintConfigDef::init_fff_params()
     def->label = L("Disable Z contouring for region");
     def->category = L("Quality");
     def->tooltip = L("Disable Z contouring for this specific region.");
-    def->mode = comAdvanced;
+    def->mode = comSimple;
     def->set_default_value(new ConfigOptionBool(false));
 
     def = this->add("zaa_minimize_perimeter_height", coFloat);
@@ -4552,7 +4552,7 @@ void PrintConfigDef::init_fff_params()
     def->sidetext = L("°");
     def->min = 0;
     def->max = 90;
-    def->mode = comAdvanced;
+    def->mode = comSimple;
     def->set_default_value(new ConfigOptionFloat(35));
 
     def = this->add("role_based_wipe_speed", coBool);

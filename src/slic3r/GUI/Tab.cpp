@@ -2153,6 +2153,11 @@ void TabPrint::build()
         optgroup->append_single_option_line("elefant_foot_compensation_layers", "quality_settings_precision#elephant-foot-compensation");
         optgroup->append_single_option_line("precise_outer_wall", "quality_settings_precision#precise-wall");
         optgroup->append_single_option_line("precise_z_height", "quality_settings_precision#precise-z-height");
+        optgroup->append_single_option_line("zaa_enabled", "quality_settings_precision");
+        optgroup->append_single_option_line("zaa_min_z", "quality_settings_precision");
+        optgroup->append_single_option_line("zaa_dont_alternate_fill_direction", "quality_settings_precision");
+        optgroup->append_single_option_line("zaa_minimize_perimeter_height", "quality_settings_precision");
+        optgroup->append_single_option_line("zaa_region_disable", "quality_settings_precision");
         optgroup->append_single_option_line("hole_to_polyhole", "quality_settings_precision#polyholes");
         optgroup->append_single_option_line("hole_to_polyhole_threshold", "quality_settings_precision#polyholes");
         optgroup->append_single_option_line("hole_to_polyhole_twisted", "quality_settings_precision#polyholes");

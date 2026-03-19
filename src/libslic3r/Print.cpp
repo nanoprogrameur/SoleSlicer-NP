@@ -2037,6 +2037,8 @@ void Print::process(long long *time_cost_with_cache, bool use_cache)
                     obj->set_done(posInfill);
                 if (obj->set_started(posIroning))
                     obj->set_done(posIroning);
+                if (obj->set_started(posContouring))
+                    obj->set_done(posContouring);
                 if (obj->set_started(posSupportMaterial))
                     obj->set_done(posSupportMaterial);
                 if (obj->set_started(posDetectOverhangsForLift))
@@ -2174,6 +2176,19 @@ void Print::process(long long *time_cost_with_cache, bool use_cache)
                 obj->set_done(posSimplifyInfill);
             if (obj->set_started(posSimplifySupportPath))
                 obj->set_done(posSimplifySupportPath);
+        }
+    }
+
+    // Apply Z contouring after path simplification, otherwise simplification may drop sloped paths.
+    for (PrintObject *obj : m_objects) {
+        bool need_contouring = ((!use_cache) && (need_slicing_objects.count(obj) != 0)) ||
+                               (use_cache && (re_slicing_objects.count(obj) != 0));
+        need_contouring = need_contouring && obj->config().zaa_enabled;
+        if (need_contouring) {
+            obj->contour_z();
+        } else {
+            if (obj->set_started(posContouring))
+                obj->set_done(posContouring);
         }
     }
 
